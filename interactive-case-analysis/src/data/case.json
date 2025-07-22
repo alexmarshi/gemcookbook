@@ -1,0 +1,141 @@
+{
+  "title": "Alexander Marshi v. Antioch University",
+  "plaintiff": "Alexander Marshi",
+  "defendant": "Antioch University",
+  "caseNumber": "CV-2023-001234",
+  "events": [
+    {
+      "id": "evt-2023-07-15",
+      "date": "2023-07-15",
+      "title": "Initial Enrollment & Accommodation Request",
+      "summary": "Alexander Marshi enrolls at Antioch University and submits formal disability accommodation requests for his documented learning disabilities.",
+      "evidenceIds": ["ev-001", "ev-002"]
+    },
+    {
+      "id": "evt-2023-08-08",
+      "date": "2023-08-08",
+      "title": "Data Breach & Identity Theft Incident",
+      "summary": "University experiences a significant data breach exposing student personal information, leading to identity theft affecting Mr. Marshi.",
+      "evidenceIds": ["ev-003", "ev-004"]
+    },
+    {
+      "id": "evt-2023-09-12",
+      "date": "2023-09-12",
+      "title": "Accommodation Request Denial",
+      "summary": "University denies reasonable accommodation requests without proper evaluation, citing insufficient documentation despite medical records.",
+      "evidenceIds": ["ev-005", "ev-006"]
+    },
+    {
+      "id": "evt-2023-10-20",
+      "date": "2023-10-20",
+      "title": "Defamatory Statements Publication",
+      "summary": "University officials make false public statements about Mr. Marshi's academic performance and character to other students and faculty.",
+      "evidenceIds": ["ev-007", "ev-008"]
+    },
+    {
+      "id": "evt-2023-11-30",
+      "date": "2023-11-30",
+      "title": "Constructive Dismissal",
+      "summary": "Hostile environment created by university actions forces Mr. Marshi to withdraw from his program.",
+      "evidenceIds": ["ev-009", "ev-010"]
+    }
+  ],
+  "claims": [
+    {
+      "id": "defamation",
+      "title": "Defamation (Libel per se)",
+      "oneLiner": "University officials made false statements damaging Mr. Marshi's reputation and academic standing.",
+      "bodyMd": "## Overview\n\nThe defendant published false and defamatory statements about the plaintiff's academic performance and character to third parties within the university community.\n\n## Elements\n\n1. **Publication**: Statements were communicated to faculty and students\n2. **False Statement of Fact**: Claims about academic misconduct were demonstrably false\n3. **Defamatory Nature**: Statements damaged plaintiff's reputation in academic community\n4. **Damages**: Loss of academic opportunities and emotional distress\n\n## Legal Standard\n\nUnder state law, statements imputing misconduct in one's profession constitute libel per se, requiring no proof of special damages.",
+      "eventIds": ["evt-2023-10-20"],
+      "evidenceIds": ["ev-007", "ev-008"]
+    },
+    {
+      "id": "disability-discrimination",
+      "title": "Disability Discrimination (ADA/Section 504)",
+      "oneLiner": "University failed to provide reasonable accommodations and discriminated based on disability status.",
+      "bodyMd": "## Overview\n\nDefendant violated the Americans with Disabilities Act and Section 504 by denying reasonable accommodations and creating a hostile environment.\n\n## Violations\n\n1. **Failure to Accommodate**: Denied documented accommodation requests\n2. **Procedural Violations**: Failed to engage in interactive process\n3. **Hostile Environment**: Created discriminatory atmosphere based on disability\n4. **Retaliation**: Adverse actions following accommodation requests\n\n## Damages\n\nPlaintiff seeks compensatory damages, injunctive relief, and attorney's fees under federal disability rights statutes.",
+      "eventIds": ["evt-2023-07-15", "evt-2023-09-12", "evt-2023-11-30"],
+      "evidenceIds": ["ev-001", "ev-002", "ev-005", "ev-006", "ev-009"]
+    },
+    {
+      "id": "negligence",
+      "title": "Negligence (Data Security Breach)",
+      "oneLiner": "University breached duty of care in protecting student personal information, resulting in identity theft.",
+      "bodyMd": "## Overview\n\nDefendant owed a duty to protect student personal information and breached that duty through inadequate cybersecurity measures.\n\n## Elements Established\n\n1. **Duty**: University had legal obligation to protect student data\n2. **Breach**: Failed to implement reasonable security measures\n3. **Causation**: Breach directly led to identity theft\n4. **Damages**: Financial losses and credit damage\n\n## Industry Standards\n\nUniversity failed to meet industry-standard cybersecurity practices for educational institutions handling sensitive student data.",
+      "eventIds": ["evt-2023-08-08"],
+      "evidenceIds": ["ev-003", "ev-004"]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-001",
+      "title": "Disability Documentation & Medical Records",
+      "type": "pdf",
+      "src": "/pdf/medical-records.pdf",
+      "pages": [1, 2, 3]
+    },
+    {
+      "id": "ev-002",
+      "title": "Accommodation Request Submission",
+      "type": "email",
+      "src": "/email/accommodation-request.txt",
+      "content": "From: alexander.marshi@student.antioch.edu\nTo: disability.services@antioch.edu\nDate: July 15, 2023\nSubject: Formal Accommodation Request - Learning Disabilities\n\nDear Disability Services Team,\n\nI am writing to formally request reasonable accommodations for my documented learning disabilities as I begin my studies at Antioch University. I have attached comprehensive medical documentation from Dr. Sarah Johnson, a licensed neuropsychologist, confirming my diagnoses of dyslexia and ADHD.\n\nRequested accommodations:\n- Extended time on exams (1.5x standard time)\n- Quiet testing environment\n- Note-taking assistance\n- Assignment deadline flexibility\n\nI am available to discuss these accommodations and provide any additional documentation needed. Please let me know the next steps in this process.\n\nBest regards,\nAlexander Marshi\nStudent ID: AM789456"
+    },
+    {
+      "id": "ev-003",
+      "title": "Data Breach Notification",
+      "type": "pdf",
+      "src": "/pdf/data-breach-notice.pdf",
+      "pages": [1, 2]
+    },
+    {
+      "id": "ev-004",
+      "title": "Identity Theft Report",
+      "type": "pdf",
+      "src": "/pdf/identity-theft-report.pdf",
+      "pages": [1, 2, 3, 4]
+    },
+    {
+      "id": "ev-005",
+      "title": "Accommodation Denial Letter",
+      "type": "email",
+      "src": "/email/accommodation-denial.txt",
+      "content": "From: disability.services@antioch.edu\nTo: alexander.marshi@student.antioch.edu\nDate: September 12, 2023\nSubject: Re: Accommodation Request Decision\n\nDear Mr. Marshi,\n\nAfter reviewing your accommodation request submitted on July 15, 2023, we have determined that the documentation provided is insufficient to establish eligibility for the requested accommodations.\n\nSpecifically:\n- The psychological evaluation is over 12 months old\n- Additional cognitive testing is required\n- Current academic performance does not demonstrate need\n\nYou may resubmit your request with updated documentation. Please note that accommodations cannot be provided retroactively.\n\nSincerely,\nJane Smith\nDirector, Disability Services\nAntioch University"
+    },
+    {
+      "id": "ev-006",
+      "title": "Medical Professional Response",
+      "type": "email",
+      "src": "/email/doctor-response.txt",
+      "content": "From: dr.johnson@neuropsychassociates.com\nTo: disability.services@antioch.edu\nCc: alexander.marshi@student.antioch.edu\nDate: September 18, 2023\nSubject: Re: Student Accommodation Documentation\n\nDear Ms. Smith,\n\nI am writing in response to your request for additional documentation regarding my patient, Alexander Marshi. As a licensed neuropsychologist with 15 years of experience, I want to clarify several points:\n\n1. The evaluation dated June 2022 remains current and valid. Learning disabilities are permanent conditions that do not require annual re-evaluation.\n\n2. The comprehensive battery of tests administered meets all professional standards for disability documentation in higher education.\n\n3. Mr. Marshi's current academic struggles are consistent with his documented disabilities and support the need for accommodations.\n\nI strongly recommend that the university reconsider its denial and provide the reasonable accommodations requested. Failure to do so may constitute discrimination under federal disability rights laws.\n\nSincerely,\nDr. Sarah Johnson, Ph.D.\nLicensed Neuropsychologist"
+    },
+    {
+      "id": "ev-007",
+      "title": "Faculty Email Chain - Defamatory Statements",
+      "type": "email",
+      "src": "/email/faculty-defamation.txt",
+      "content": "From: prof.williams@antioch.edu\nTo: dept.faculty@antioch.edu\nDate: October 20, 2023\nSubject: Student Conduct Concerns\n\nColleagues,\n\nI wanted to alert you about Alexander Marshi (Student ID: AM789456). This student has been making unreasonable demands for special treatment and has shown a pattern of academic dishonesty. He submitted work that appears to be plagiarized and became belligerent when confronted.\n\nI recommend caution when dealing with this individual. He seems to be using his claimed 'disability' as an excuse for poor performance and inappropriate behavior.\n\nPlease share this information with your TAs as well.\n\nRegards,\nProf. Robert Williams\nDepartment of Liberal Studies\n\n---\n\nFrom: dean.martinez@antioch.edu\nTo: dept.faculty@antioch.edu\nDate: October 20, 2023\nSubject: Re: Student Conduct Concerns\n\nThank you for bringing this to our attention, Robert. I will ensure this information is documented in the student's file. We cannot allow students to manipulate the accommodation process.\n\nDean Martinez"
+    },
+    {
+      "id": "ev-008",
+      "title": "Student Witness Statement",
+      "type": "pdf",
+      "src": "/pdf/witness-statement.pdf",
+      "pages": [1, 2]
+    },
+    {
+      "id": "ev-009",
+      "title": "Withdrawal Documentation",
+      "type": "pdf",
+      "src": "/pdf/withdrawal-letter.pdf",
+      "pages": [1]
+    },
+    {
+      "id": "ev-010",
+      "title": "Psychological Impact Assessment",
+      "type": "pdf",
+      "src": "/pdf/psychological-assessment.pdf",
+      "pages": [1, 2, 3]
+    }
+  ]
+}
