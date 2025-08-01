@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XAI Chatbot - Explainable AI Assistant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid h-100">
+        <div class="row h-100">
+            <!-- Sidebar -->
+            <div class="col-md-3 sidebar">
+                <div class="p-3">
+                    <h3 class="text-center mb-4">
+                        <i class="fas fa-brain text-primary"></i>
+                        XAI Chatbot
+                    </h3>
+                    
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                <i class="fas fa-info-circle"></i> About XAI
+                            </h6>
+                            <p class="card-text small">
+                                This chatbot provides transparent AI reasoning with step-by-step explanations,
+                                confidence scores, and uncertainty analysis.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                <i class="fas fa-chart-line"></i> Features
+                            </h6>
+                            <ul class="list-unstyled small">
+                                <li><i class="fas fa-check text-success"></i> Reasoning chains</li>
+                                <li><i class="fas fa-check text-success"></i> Confidence scores</li>
+                                <li><i class="fas fa-check text-success"></i> Source attribution</li>
+                                <li><i class="fas fa-check text-success"></i> Alternative perspectives</li>
+                                <li><i class="fas fa-check text-success"></i> Uncertainty analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-3" id="summary-card" style="display: none;">
+                        <div class="card-body">
+                            <h6 class="card-title">
+                                <i class="fas fa-chart-bar"></i> Conversation Summary
+                            </h6>
+                            <div id="summary-content"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="getSummary()">
+                            <i class="fas fa-chart-bar"></i> Get Summary
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="clearConversation()">
+                            <i class="fas fa-trash"></i> Clear Chat
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Chat Area -->
+            <div class="col-md-9 main-content">
+                <div class="chat-container">
+                    <!-- Header -->
+                    <div class="chat-header">
+                        <h4><i class="fas fa-comments"></i> Explainable AI Chat</h4>
+                        <div class="status-indicator">
+                            <span class="badge bg-success">
+                                <i class="fas fa-circle pulse"></i> Ready
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages -->
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <div class="avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="content">
+                                    <p>👋 Hello! I'm your Explainable AI assistant. I provide transparent reasoning for all my responses, including:</p>
+                                    <ul>
+                                        <li>Step-by-step reasoning chains</li>
+                                        <li>Confidence scores for each response</li>
+                                        <li>Evidence and source attribution</li>
+                                        <li>Alternative perspectives</li>
+                                        <li>Uncertainty factors</li>
+                                    </ul>
+                                    <p>Ask me anything, and I'll explain how I arrived at my answer!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Input -->
+                    <div class="chat-input">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="message-input" 
+                                   placeholder="Ask me anything... I'll explain my reasoning!" 
+                                   onkeypress="handleKeyPress(event)">
+                            <button class="btn btn-primary" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 mb-0">Generating explanation...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
