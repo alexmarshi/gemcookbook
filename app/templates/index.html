@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Conversation Dynamics Analyzer</title>
+	<link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+	<div class="container">
+		<h1>Conversation Dynamics Analyzer</h1>
+		<p>Upload PDF/TXT/image files or paste text to analyze conversation dynamics.</p>
+		{% if error %}
+			<div class="error">{{ error }}</div>
+		{% endif %}
+		<form action="/analyze" method="post" enctype="multipart/form-data">
+			<label>Files (you can select multiple):</label>
+			<input type="file" name="files" accept=".pdf,.txt,.text,.png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp" multiple />
+
+			<label>Or paste text:</label>
+			<textarea name="raw_text" rows="10" placeholder="e.g.\nAlice: Hey team, let's start.\nBob: Sounds good.\n..."></textarea>
+
+			<div class="actions">
+				<button type="submit">Analyze</button>
+			</div>
+		</form>
+	</div>
+</body>
+</html>
