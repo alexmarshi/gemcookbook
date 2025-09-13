@@ -1,31 +1,48 @@
-# Welcome to the Gemini API Cookbook
-This is a collection of guides and examples for the Gemini API, including [quickstart](https://github.com/google-gemini/cookbook/tree/main/quickstarts) tutorials for writing prompts and using different features of the API, and [examples](https://github.com/google-gemini/cookbook/tree/main/examples) of things you can build.
+# Conversation Dynamics Analyzer (FastAPI)
 
-## Get started with the Gemini API
-The Gemini API gives you access to Gemini [models](https://ai.google.dev/models/gemini) created by [Google DeepMind](https://deepmind.google/technologies/gemini/#introduction). Gemini models are built from the ground up to be multimodal, so you can reason seamlessly across text, images, code, and audio. You can use these to develop a [range of applications](https://ai.google.dev/examples/).
+A small FastAPI app that accepts PDF/TXT/image files or pasted text, extracts the conversation, analyzes conversation dynamics (sentiment, balance, interruptions heuristic), and returns metrics and actionable recommendations. Includes a simple HTML UI and a JSON API.
 
-### Start developing
-1. Go to [Google AI Studio](https://aistudio.google.com/).
-2. Login with your Google account.
-3. [Create](https://aistudio.google.com/app/apikey) an API key.
-4. Use a [quickstart](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Prompting.ipynb) for Python, or call the REST API [using curl](https://github.com/google-gemini/cookbook/blob/main/quickstarts/rest/Prompting_REST.ipynb).
+## Features
 
-### Capabilities
-Learn about the capabilities of the Gemini API by checking out the quickstarts for [safety](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Safety.ipynb), [embeddings](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Embeddings.ipynb), [function calling](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Function_calling.ipynb), [audio](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Audio.ipynb), and more.
+- Upload PDF, TXT, PNG/JPG/WebP/TIFF screenshots
+- OCR for images via Tesseract
+- Text extraction for PDFs and TXTs
+- Conversation parsing (speaker/turn detection heuristics)
+- Sentiment analysis with VADER
+- Metrics: per-speaker talk share, sentiment, question rate, interruptions heuristic
+- Actionable recommendations
+- HTML results and JSON API
 
-## Official SDKs
-The Gemini API is a REST API. You can call the API using a command line tool like `curl` , or by using one of our official SDKs:
-* [Python](https://github.com/google/generative-ai-python)
-* [Node.js](https://github.com/google/generative-ai-js)
-* [Dart (Flutter)](https://github.com/google/generative-ai-dart)
-* [Android](https://github.com/google/generative-ai-android)
-* [Swift](https://github.com/google/generative-ai-swift)
-* [Go](https://github.com/google/generative-ai-go)
+## Setup
 
-## Get help
-Ask a question on the new [Build with Google AI Forum](https://discuss.ai.google.dev/), or open an [issue](https://github.com/google-gemini/cookbook/issues) on GitHub.
+1. System dependencies (for OCR):
 
-## Contributing
-Contributions are welcome. See [contributing](https://github.com/google-gemini/cookbook/blob/main/CONTRIBUTING.md) to learn more.
+```bash
+sudo apt-get update && sudo apt-get install -y tesseract-ocr libtesseract-dev
+```
 
-Thank you for developing with the Gemini API! We’re excited to see what you create.
+2. Python dependencies:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+3. Run the server:
+
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Then open `http://localhost:8000` in your browser.
+
+## JSON API
+
+- Endpoint: `POST /api/analyze`
+- Body: `multipart/form-data` with `files` (one or more) and/or `raw_text`
+- Response: JSON object with metrics, per-speaker stats, and recommendations
+
+## Notes
+
+- PDF text extraction uses `pdfminer.six`. If a PDF contains only scanned images, OCR is not automatically applied to the PDF pages. For best results, upload the screenshots directly or provide the text.
+- Image OCR requires the Tesseract binary installed on your system.
+- VADER sentiment analysis (`vaderSentiment`) ships with its own lexicon (no extra downloads needed).

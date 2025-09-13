@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Results - Conversation Dynamics Analyzer</title>
+	<link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+	<div class="container">
+		<h1>Results</h1>
+
+		<section>
+			<h2>Overall</h2>
+			<ul>
+				<li><strong>Average Sentiment:</strong> {{ metrics.overall.avg_sentiment }}</li>
+				<li><strong>Total Turns:</strong> {{ metrics.overall.total_turns }}</li>
+				<li><strong>Turn Switch Rate:</strong> {{ metrics.flow.turn_switch_rate }}</li>
+				<li><strong>Interruptions (heuristic):</strong> {{ metrics.flow.interruptions_heuristic }}</li>
+			</ul>
+		</section>
+
+		<section>
+			<h2>Per Speaker</h2>
+			<table>
+				<thead>
+					<tr>
+						<th>Speaker</th>
+						<th>Turns</th>
+						<th>Words</th>
+						<th>Talk Share</th>
+						<th>Avg Sentiment</th>
+						<th>Questions</th>
+						<th>Question Rate</th>
+					</tr>
+				</thead>
+				<tbody>
+				{% for speaker, data in metrics.speakers.items() %}
+					<tr>
+						<td>{{ speaker }}</td>
+						<td>{{ data.turns }}</td>
+						<td>{{ data.words }}</td>
+						<td>{{ (data.talk_share * 100) | round(1) }}%</td>
+						<td>{{ data.avg_sentiment }}</td>
+						<td>{{ data.questions }}</td>
+						<td>{{ data.question_rate }}</td>
+					</tr>
+				{% endfor %}
+				</tbody>
+			</table>
+		</section>
+
+		<section>
+			<h2>Recommendations</h2>
+			<ul>
+			{% for rec in recommendations %}
+				<li>{{ rec }}</li>
+			{% endfor %}
+			</ul>
+		</section>
+
+		<section>
+			<h2>Turns</h2>
+			<div class="turns">
+			{% for t in turns %}
+				<div class="turn">
+					<div class="speaker">{{ t.speaker }}</div>
+					<div class="text">{{ t.text }}</div>
+				</div>
+			{% endfor %}
+			</div>
+		</section>
+
+		<p><a href="/">Analyze another conversation</a></p>
+	</div>
+</body>
+</html>

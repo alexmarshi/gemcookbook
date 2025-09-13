@@ -1,0 +1,9 @@
+fastapi>=0.111.0,<1.0.0
+uvicorn[standard]>=0.22.0
+pdfminer.six>=20221105
+pillow>=10.0.0
+pytesseract>=0.3.10
+python-multipart>=0.0.9
+vaderSentiment>=3.3.2
+jinja2>=3.1.2
+charset-normalizer>=3.3.2
